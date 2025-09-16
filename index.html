@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Challenge</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <h1 id="level-title">Color Challenge - Press Any Key or Tap to Start</h1>
+  <div class="controls">
+    <label for="difficulty">Difficulty:</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+   <div id="combo-display" class="combo-box">Combo: 0 🔥</div>
+    <div id="timer-display">Time: 0.0 s</div>
+
+  <div class="container">
+   
+    <div class="btn-grid-container">
+      <div class="btn-grid">
+        <div id="green" class="btn green"></div>
+        <div id="red" class="btn red"></div>
+        <div id="yellow" class="btn yellow"></div>
+        <div id="blue" class="btn blue"></div>
+      </div>
+    </div>
+    <div id="score-display">Score: 0 | High Score: 0</div>
+  </div>
+
+  <div id="game-status" class="status-box"></div>
+
+  <div id="how-to-play-popup" class="popup">
+    <div class="popup-content">
+      <span id="close-popup" class="close">&times;</span>
+      <h2>🃏  How to Play</h2>
+      <h3>Start Game</h3>
+      <ul>
+        <li>Screen shows: "Press Any Key or Tap to Start".</li>
+        <li>Press any key or tap → game starts.</li>
+        <li>Select difficulty: Easy / Medium / Hard.</li>
+      </ul>
+
+      <h3>Gameplay</h3>
+      <ul>
+        <li>Four buttons: Green, Red, Yellow, Blue.</li>
+        <li>Game shows a <b>sequence</b> (blink + sound).</li>
+        <li>Repeat the sequence in the <b>same order</b>.</li>
+        <li>Correct → Score + Combo 🔥 grow, next level begins.</li>
+        <li>Wrong button or time runs out ⏱ → Game Over.</li>
+        <li>Press key/tap again to restart.</li>
+        <li>Your <b>High Score</b> is saved in browser.</li>
+      </ul>
+
+      <p>👉 Just remember the sequence and repeat to keep scoring higher!</p>
+      <button id="play-now">Play Now</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

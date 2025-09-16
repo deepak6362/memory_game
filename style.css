@@ -1,0 +1,283 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #121212; 
+  font-family: 'Press Start 2P', cursive;
+  color: #fff;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 255, 153, 0.15), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(255, 0, 51, 0.15), transparent 40%),
+              radial-gradient(circle at 50% 50%, rgba(51, 153, 255, 0.15), transparent 30%);
+  animation: neonMove 20s linear infinite;
+  z-index: -1;
+  filter: blur(50px);
+}
+
+@keyframes neonMove {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20%, 10%) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+#level-title {
+  font-size: clamp(1.5rem, 2vw, 3rem);
+  margin: 5px 0 5px 0;
+  text-align: center;
+  color: #fff;
+}
+
+.controls {
+  margin: 30px 0 10px 0; 
+  display: flex;
+  align-items: center;
+
+}
+
+
+label, select {
+  font-size: clamp(0.7rem, 1vw, 1rem);
+  font-weight: bold;
+  color: #fff;
+}
+
+.controls label, .controls select {
+  background-color: transparent !important;
+}
+
+select {
+  margin-left: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  border: 2px solid #fff;
+  background: #222;
+  color: #fff;
+  font-weight: bold;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100vw;
+  max-width: 600px;
+  height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+ 
+}
+
+.btn-grid-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+ justify-content: center;
+  width: 100%;
+  height: 70vh;
+  max-height: 100%;
+}
+
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px; 
+  width: 100%;
+  height: 65vh; 
+  max-height: 100%;
+  background-color: transparent; 
+}
+
+
+.btn {
+  border-radius: 15px;
+  cursor: pointer;
+  border: 3px solid #000;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.6), 
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: linear-gradient(145deg, #222, #111);
+}
+
+.green, .red, .yellow, .blue {
+  box-shadow:
+    0 6px 8px rgba(255, 255, 255, 0.7),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4);
+}
+
+.green {
+  background: #00ff99;
+}
+
+.red {
+  background: #ff0033;
+}
+
+.yellow {
+  background: #ffff33;
+}
+
+.blue {
+  background: #3399ff;
+}
+
+.pressed {
+  filter: brightness(1.8);
+  box-shadow:
+    0 0 30px #fff,
+    0 0 60px #fff,
+    0 0 10px #fff inset;
+  transition: all 0.2s;
+  transform: translateY(2px);
+}
+
+.combo-box {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-top: 5px;
+  position: absolute;
+  top: 16vh;
+  right: 3vh;
+   color: #fff;
+  background-color:#222;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+#timer-display {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-top: 5px;
+ position: absolute;
+  top: 10vh;
+  right: 3vh;
+  color: #fff;
+  background-color:#222;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+#score-display {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-top: 5px;
+  text-align: center;
+  color: #fff;
+  line-height: 1.8;
+}
+
+.status-box {
+  font-size: clamp(0.8rem, 1vw, 1.2rem);
+  text-align: center;
+  margin-top: 5px;
+  color: #fff;
+}
+
+.popup {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background-color: #222;
+  color: #fff;
+  padding: 20px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.close {
+  color: #fff;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #ff0033;
+}
+
+#play-now {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: 'Press Start 2P', cursive;
+  background-color: #00ff99;
+  color: #000;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#play-now:hover {
+  background-color: #009966;
+}
+
+#level-title,
+.controls,
+#combo-display,
+#timer-display,
+.container,
+#game-status {
+  display: none;
+}
+
+body.game-over {
+  background-color: #ff0000 !important;
+  color: #ffffff !important;
+  animation: gameOverShake 0.5s ease-in-out;
+}
+
+body.game-over::before {
+  display: none;
+}
+
+@keyframes gameOverShake {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(-10px) scale(1.05); }
+  50% { transform: translateX(10px) scale(1.05); }
+  75% { transform: translateX(-10px) scale(1.05); }
+  100% { transform: translateX(0) scale(1); }
+}
+
