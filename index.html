@@ -17,10 +17,13 @@
       <option value="medium" selected>Medium</option>
       <option value="hard">Hard</option>
     </select>
+    <button id="play-pause-btn" class="control-btn">⏸️ Pause</button>
   </div>
-   <div id="combo-display" class="combo-box">Combo: 0 🔥</div>
+  <div class="combo">
     <div id="timer-display">Time: 0.0 s</div>
-
+     <div id="combo-display" class="combo-box">Combo: 0 🔥</div>
+  </div>
+    
   <div class="container">
    
     <div class="btn-grid-container">
@@ -31,7 +34,9 @@
         <div id="blue" class="btn blue"></div>
       </div>
     </div>
-    <div id="score-display">Score: 0 | High Score: 0</div>
+    <div id="bottom-info">
+      <div id="score-display">Score: 0 | High Score: 0</div>
+    </div>
   </div>
 
   <div id="game-status" class="status-box"></div>

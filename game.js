@@ -11,6 +11,9 @@ let allowUserInput=false;
 let inputTimer;
 let countdownTimer;
 let popupVisible = true;
+let isPaused = false;
+let sequenceIndex = 0;
+let remainingTime = 0;
 
 const sounds={};
 buttonColours.forEach(c=>{
@@ -44,11 +47,22 @@ function handleClick(e){
 }
 
 function startGame(){
+ 
+   const scoreDisplay = document.getElementById("score-display");
+
+  if (window.matchMedia("(max-width: 600px)").matches) {
+    scoreDisplay.style.marginTop = "-11.5rem";  // For small screen
+  } else {
+    scoreDisplay.style.marginTop = "1rem";       // For large screen
+  }
   level=0; score=0; combo=0;
   gamePattern=[]; userClickedPattern=[];
   started=true;
+  isPaused = false;
   sequenceSpeed=getSpeed();
-  updateStatus("Get Ready!");
+  document.getElementById("play-pause-btn").textContent = "⏸️ Pause";
+
+  updateStatus(""); // नया गेम शुरू होते ही status clear
   updateComboDisplay();
   updateScoreDisplay();
   nextSequence();
@@ -67,7 +81,7 @@ function nextSequence(){
   userClickedPattern=[];
   allowUserInput=false;
   level++;
-  document.getElementById("level-title").textContent="Color Pulse Challenge - Level "+level;
+  document.getElementById("level-title").textContent="Color Game - Level "+level;
   updateStatus(`Level ${level} in progress... Score: ${score}`);
   const rand=buttonColours[Math.floor(Math.random()*4)];
   gamePattern.push(rand);
@@ -75,32 +89,46 @@ function nextSequence(){
 }
 
 function playSequence(){
-  let i=0;
-  const interval=setInterval(()=>{
-    flashButton(gamePattern[i]);
-    playSound(gamePattern[i]);
-    i++;
-    if(i>=gamePattern.length){
-      clearInterval(interval);
+  sequenceIndex = 0;
+  playSequenceStep();
+}
+
+function playSequenceStep(){
+  if(sequenceIndex >= gamePattern.length){
+    if(!isPaused){
       allowUserInput=true;
       startInputTimer();
     }
-  }, sequenceSpeed);
+    return;
+  }
+  flashButton(gamePattern[sequenceIndex]);
+  playSound(gamePattern[sequenceIndex]);
+  sequenceIndex++;
+  if(!isPaused){
+    setTimeout(playSequenceStep, sequenceSpeed);
+  }
 }
 
 function startInputTimer(){
   const limit=Math.max(3,8-(level*0.2)); 
   const display=document.getElementById("timer-display");
-  let remaining=limit;
-  display.textContent=`Time: ${remaining.toFixed(1)}s`;
+  remainingTime = limit;
+  display.textContent=`Time: ${remainingTime.toFixed(1)}s`;
+
+  clearTimeout(inputTimer);
+  clearInterval(countdownTimer);
 
   countdownTimer=setInterval(()=>{
-    remaining-=0.1;
-    if(remaining<=0){
-      remaining=0;
-      clearInterval(countdownTimer);
+    if(!isPaused){
+      remainingTime-=0.1;
+      if(remainingTime<=0){
+        remainingTime=0;
+        clearInterval(countdownTimer);
+        clearTimeout(inputTimer);
+        gameOver("Time's up!");
+      }
+      display.textContent=`Time: ${remainingTime.toFixed(1)}s`;
     }
-    display.textContent=`Time: ${remaining.toFixed(1)}s`;
   },100);
 
   inputTimer=setTimeout(()=>{
@@ -135,8 +163,16 @@ function checkAnswer(curr){
   } else gameOver("Game Over!");
 }
 
-function updateStatus(msg){
-  document.getElementById("game-status").textContent = msg;
+function updateStatus(msg) {
+  const statusBox = document.getElementById("game-status");
+
+  if (msg && msg.trim() !== "") {
+    statusBox.style.display = "block";   // हमेशा message दिखाओ
+    statusBox.textContent = msg;
+  } else {
+    statusBox.style.display = "none";    // खाली हो तो hide
+    statusBox.textContent = "";
+  }
 }
 
 function updateComboDisplay(flash=false){
@@ -172,12 +208,17 @@ function gameOver(title){
   clearTimeout(inputTimer);
   clearInterval(countdownTimer);
   allowUserInput=false;
+
   document.body.classList.add("game-over");
-  document.getElementById("level-title").textContent=`Color Pulse Challenge - ${title} Press Any Key or Tap to Restart`;
-  updateStatus(`Final Score: ${score} | Level: ${level} | High Score: ${highScore}`);
+  document.getElementById("level-title").textContent=`Ooh! - ${title} Press Any Key or Tap to Restart`;
+
+  // Game Over message दिखेगा
+  updateStatus(`Last Score: ${score} | Level: ${level} | High Score: ${highScore}`);
   updateHighScore();
+
   setTimeout(()=>document.body.classList.remove("game-over"),500);
-  startOver();
+
+  startOver(); 
 }
 
 function startOver(){
@@ -187,9 +228,12 @@ function startOver(){
   gamePattern=[];
   userClickedPattern=[];
   allowUserInput=false;
-  document.getElementById("combo-display").textContent=`Combo: 0 🔥`;
+
+  document.getElementById("combo-display").textContent=`Combo: 0🔥`;
   document.getElementById("timer-display").textContent=`Time: 0.0s`;
   document.getElementById("score-display").textContent=`Score: 0 | High Score: ${highScore}`;
+
+  // ❌ अब status को hide नहीं करेंगे
 }
 
 function showGameUI(){
@@ -200,8 +244,41 @@ function showGameUI(){
   document.getElementById("combo-display").style.display = "block";
   document.getElementById("timer-display").style.display = "block";
   document.querySelector(".container").style.display = "flex";
-  document.getElementById("game-status").style.display = "block";
+  document.getElementById("game-status").style.display = "none"; // शुरुआत में छुपा रहेगा
 }
 
+function togglePause(){
+  if(!started) return;
+  const btn = document.getElementById("play-pause-btn");
+  if(isPaused){
+    // Resume
+    isPaused = false;
+    btn.textContent = "⏸️ Pause";
+    updateStatus(`Level ${level} in progress... Score: ${score}`);
+    if(sequenceIndex < gamePattern.length){
+      // Resume sequence
+      playSequenceStep();
+    } else if(!allowUserInput){
+      // Sequence finished while paused, start timer now
+      allowUserInput = true;
+      startInputTimer();
+    } else if(allowUserInput && remainingTime > 0){
+      // Resume timer: set new timeout with remaining time
+      inputTimer = setTimeout(()=>{
+        clearInterval(countdownTimer);
+        gameOver("Time's up!");
+      }, remainingTime * 1000);
+    }
+  } else {
+    // Pause
+    isPaused = true;
+    btn.textContent = "▶️ Play";
+    updateStatus("Game Paused");
+    // Clear the timeout to prevent it from firing
+    clearTimeout(inputTimer);
+  }
+}
+
+document.getElementById("play-pause-btn").addEventListener("click", togglePause);
 document.getElementById("play-now").addEventListener("click", showGameUI);
 document.getElementById("close-popup").addEventListener("click", showGameUI);

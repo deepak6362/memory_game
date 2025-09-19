@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
 html, body {
   height: 100%;
   margin: 0;
@@ -12,10 +14,10 @@ body {
   align-items: center;
   justify-content: flex-start;
   background-color: #121212; 
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Roboto', Arial, sans-serif;
   color: #fff;
   min-height: 100vh;
-  padding: 10px;
+  padding: 0;
 }
 
 body::before {
@@ -40,22 +42,49 @@ body::before {
 }
 
 #level-title {
-  font-size: clamp(1.5rem, 2vw, 3rem);
-  margin: 5px 0 5px 0;
+  font-size:1.7rem;
   text-align: center;
+  margin-top: 1vh;
+  font-weight: bold;
   color: #fff;
+  text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00, 0 0 20px #00ff00, 0 0 25px #00ff00;
 }
 
 .controls {
-  margin: 30px 0 10px 0; 
+  margin-top:1rem;
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size:1.2rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow:#00ff99 0 0 5px, #00ff99 0 0 10px, #00ff99 0 0 15px, #00ff99 0 0 20px, #00ff99 0 0 25px;
+}
+
+.control-btn {
+  padding: 5px 10px;
+  cursor: pointer;
+  border: 2px solid #fff;
+  background-color: transparent;
+  color: white;
+  text-shadow: 0 0 5px white;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 2vh;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.control-btn:hover {
+  border-color: #00ffee;
+  color: #00ffee;
 }
 
 
 label, select {
   font-size: clamp(0.7rem, 1vw, 1rem);
   font-weight: bold;
+  font-size:2.5vh;
   color: #fff;
 }
 
@@ -69,9 +98,21 @@ select {
   padding: 5px 10px;
   cursor: pointer;
   border: 2px solid #fff;
-  background:transparent;
+  background-color:transparent;
   color:white;
+text-shadow: 0 0 5px white;
+  border-radius: 5px;
+  
   font-weight: bold;
+
+  font-size:2vh;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+select:hover, select:focus {
+  border-color: #00ffee;
+  color: #00ffee;
+  outline: none;
 }
 
 select option {
@@ -87,7 +128,7 @@ select option {
   width: 100vw;
   max-width: 600px;
   height: 100vh;
-  padding: 10px;
+  padding: 0;
   box-sizing: border-box;
  
 }
@@ -97,10 +138,12 @@ select option {
   display: flex;
   flex-direction: column;
   align-items: center;
- justify-content: center;
+  justify-content: center;
   width: 100%;
   height: 70vh;
   max-height: 100%;
+  margin-top:0.5rem;
+  margin-bottom:-5rem;
 }
 
 
@@ -108,16 +151,20 @@ select option {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 20px; 
-  width: 100%;
-  height: 65vh; 
-  max-height: 100%;
+  gap: 2vh 3vw; /* reduced gap */
+  width: 90vw; /* changed from fixed 450px */
+  max-width: 500px; /* max width */
+  height: auto; /* changed from fixed 450px */
+  max-height: 90vw; /* max height relative */
   background-color: transparent; 
 }
 
-
 .btn {
-  border-radius: 15px;
+  width: 40vw; /* changed from fixed 180px */
+  max-width: 180px; /* max width */
+  height: 40vw; /* changed from fixed 180px */
+  max-height: 180px; /* max height */
+  border-radius: 8px;
   cursor: pointer;
   border: 3px solid #000;
   box-shadow:
@@ -125,29 +172,90 @@ select option {
     inset 0 2px 4px rgba(255, 255, 255, 0.3);
   transition: transform 0.2s, box-shadow 0.2s;
   background: linear-gradient(145deg, #222, #111);
+  margin-top: 0.5vh; /* reduced margin for tighter spacing */
 }
 
 .green, .red, .yellow, .blue {
+  background: linear-gradient(145deg, #222, #111);
+  border: #000 solid 3px;
   box-shadow:
     0 6px 8px rgba(255, 255, 255, 0.7),
     inset 0 2px 6px rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+
 }
 
 .green {
-  background: #00ff99;
+  background-color: #28a745; /* green */
+  background: linear-gradient(145deg, #2ecc40, #27ae60);
+}
+
+
+.green:hover {
+  box-shadow:
+    0 0 15px #2ecc40,
+    0 0 30px #27ae60,
+    inset 0 0 10px #2ecc40;
+  cursor: default !important;
+  filter: none !important;
+}
+body.started .green:hover {
+  box-shadow: none !important;
 }
 
 .red {
-  background: #ff0033;
+  background-color: #e74c3c; /* red */
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+}
+
+.red:hover {
+  box-shadow:
+    0 0 15px #e74c3c,
+    0 0 30px #c0392b,
+    inset 0 0 10px #e74c3c;
+  cursor: default !important;
+  filter: none !important;
+}
+body.started .red:hover {
+  box-shadow: none !important;
 }
 
 .yellow {
-  background: #ffff33;
+  background-color: #f1c40f; /* yellow */
+  background: linear-gradient(145deg, #f39c12, #f1c40f);
+  color: #000;
+}
+
+.yellow:hover {
+  box-shadow:
+    0 0 15px #f1c40f,
+    0 0 30px #f39c12,
+    inset 0 0 10px #f1c40f;
+  cursor: default !important;
+  filter: none !important;
+}
+body.started .yellow:hover {
+  box-shadow: none !important;
 }
 
 .blue {
-  background: #3399ff;
+  background-color: #3498db; /* blue */
+  background: linear-gradient(145deg, #2980b9, #3498db);
 }
+
+.blue:hover {
+  box-shadow:
+    0 0 15px #3498db,
+    0 0 30px #2980b9,
+    inset 0 0 10px #3498db;
+  cursor: default !important;
+  filter: none !important;
+}
+body.started .blue:hover {
+  box-shadow: none !important;
+}
+
+
 
 .pressed {
   filter: brightness(1.8);
@@ -159,45 +267,123 @@ select option {
   transform: translateY(2px);
 }
 
-.combo-box {
+.green.pressed, .red.pressed, .yellow.pressed, .blue.pressed {
+  box-shadow:
+    0 0 30px #fff,
+    0 0 60px #fff,
+    0 0 10px #fff inset;
+}
+
+.combo-box, #timer-display {
   font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-top: 5px;
-  position: absolute;
-  top: 16vh;
-  right: 3vh;
-   color: #fff;
-  background-color:#222;
+  color: #fff;
+  background-color: #222;
   border: 2px solid #fff;
-  border-radius: 5px;
-  padding: 5px 10px;
+  border-radius: 8px;
+  padding: 8px 15px;
+  box-shadow:
+    0 0 10px #fff,
+    inset 0 0 5px #444;
+  min-width: 120px;
+  text-align: center;
+}
+
+
+.controls select {
+  margin-right: 15px;
+}
+
+.combo-box {
+  font-size: 1.2rem;
+  color:white;
+  margin-right: 4.5rem;
+  margin-top:1.5rem;
+  background-color:black;
+  border: 3px solid white;
+  border-radius: 8px;
+  box-shadow:
+    0 0 10px white,
+    inset 0 0 10px white;
+  min-width: 120px;
 }
 
 #timer-display {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-top: 5px;
- position: absolute;
-  top: 10vh;
-  right: 3vh;
   color: #fff;
-  background-color:#222;
+  
+  background-color: #00ff99;
+  border: 2px solid #00cc7a;
+  border-radius: 8px;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0rem; /* removed gap */
+  width: 400px;
+  height: 400px;
+  max-height: 100%;
+  max-width: 100%;
+  margin: 0 1rem;
+}
+
+.btn-grid-container{
+  margin-top: -0.5rem;
+}
+
+
+#timer-display {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  position: absolute;
+  top: 20.3vh;
+  right: 4vh;
+  color: #fff;
+  
+  background-color:black;
   border: 2px solid #fff;
-  border-radius: 5px;
-  padding: 5px 10px;
+  border-radius: 8px;
+  padding: 8px 15px;
+  min-width: 120px;
+  text-align: center;
+  
 }
 
 #score-display {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  margin-top: 5px;
-  text-align: center;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  margin-top:5rem;
+  margin-bottom: 1rem;
   color: #fff;
   line-height: 1.8;
+  background-color: black;
+  border: 2px solid white;
+  box-shadow: white 0 0 10px;
+  border-radius: 8px;
+  padding: 1px 10px;
+  min-width: 120px;
+  text-align: center;
+
 }
 
 .status-box {
-  font-size: clamp(0.8rem, 1vw, 1.2rem);
-  text-align: center;
-  margin-top: 5px;
+  font-size: clamp(0.9rem, 1vw, 1.2rem);
+  font-weight:bold;
+text-shadow: white 0 0 10px;
+  margin-top:-0.5rem;
+  margin-bottom: 0.5rem;
   color: #fff;
+  line-height: 1.8;
+  background-color: black;
+  border: 2px solid white;
+  box-shadow: white 0 0 10px;
+  border-radius: 8px;
+  padding: 1px 10px;
+  min-width: 120px;
+  text-align: center;
+  display: none;
+
 }
 
 .popup {
@@ -217,16 +403,26 @@ select option {
 .popup-content {
   background-color: #222;
   color: #fff;
-  padding: 20px;
+  padding: 10px 0px 10px 30px;
   border: 2px solid #fff;
   border-radius: 10px;
   width: 90%;
   max-width: 500px;
   max-height: 80vh;
   overflow-y: auto;
-  font-family: 'Press Start 2P', cursive;
-  font-size: 0.8rem;
+  font-family: 'Roboto', Arial, sans-serif;
+  font-size: 0.9rem;
   text-align: left;
+}
+
+.popup-content p:last-of-type {
+  margin-bottom: 5px;
+}
+
+.popup-content #play-now {
+  margin-top: 10px;
+  margin-bottom: 5px;
+  padding: 10px 20px;
 }
 
 .close {
@@ -246,7 +442,7 @@ select option {
   margin: 20px auto 0;
   padding: 10px 20px;
   font-size: 1rem;
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Roboto', Arial, sans-serif;
   background-color: #00ff99;
   color: #000;
   border: 2px solid #fff;
@@ -265,13 +461,18 @@ select option {
 #timer-display,
 .container,
 #game-status {
-  display: none;
+  display: none; 
+ 
 }
 
 body.game-over {
   background-color: #ff0000 !important;
   color: #ffffff !important;
   animation: gameOverShake 0.5s ease-in-out;
+}
+
+body.game-over #level-title {
+  display: none !important;
 }
 
 body.game-over::before {
@@ -285,4 +486,295 @@ body.game-over::before {
   75% { transform: translateX(-10px) scale(1.05); }
   100% { transform: translateX(0) scale(1); }
 }
+
+.combo-flash {
+  animation: flash 0.4s ease;
+}
+@keyframes flash {
+  0%, 100% { background-color: black; }
+  50% { background-color: #00ff99; }
+}
+
+.combo-pulse {
+  animation: pulse 0.5s ease;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* ===============================
+   📱 Mobile First Adjustments
+   =============================== */
+@media (max-width: 600px) {
+  /* Button grid with extra row for timer */
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr); /* extra row */
+    gap: 5px; /* reduced gap */
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+  }
+
+  .btn {
+    width: 165px;
+    height: 165px;
+    margin-right: 5vh;
+  }
+
+  
+
+  /* New container for score and timer at bottom */
+  #bottom-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -10px;
+    gap: 10px;
+  }
+
+
+  /* Remove previous grid positioning for timer and score */
+  #timer-display {
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+    align-self: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+  }
+
+
+  #score-display {
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: auto;
+    align-self: auto;
+    margin-top: -7.5rem;
+    margin-bottom: 0;
+    
+  }
+
+  /* Adjust level title position */
+  #level-title {
+    margin-top: 1vh;
+  }
+
+
+  
+
+  /* Adjust combo box position */
+  .combo-box {
+    margin-right: 0;
+    font-size: 1.1rem;
+  }
+
+
+
+  /* Adjust last score position */
+  #game-status {
+    margin-top: -4rem;
+    margin-bottom: 1rem;
+    background-color:black; /* reduced margin-bottom for better spacing */
+
+  }
+
+
+  /* Adjust level title position */
+  #level-title {
+    margin-top: 1vh;
+  }
+
+
+  /* Adjust combo box position */
+  .combo-box {
+    margin-right: 0;
+  }
+
+
+  /* Adjust popup content */
+  .popup-content {
+    margin-left:4px ;
+    width: 66%;
+    font-size: 0.9rem;
+    padding: 5px;
+    max-width: 90%;
+    max-height: 80vh;
+   
+   margin: 0;
+  }
+   
+
+
+  /* Adjust play now button */
+  #play-now {
+    margin-top: 10px;
+  }
+  
+  .btn-grid .btn {
+    margin-top: 2rem;
+  }
+
+  #timer-display {
+    margin-top: 1rem;
+  }
+
+  /* Title */
+  #level-title {
+    font-size: 1.4rem;
+    padding: 0 10px;
+  }
+
+  /* Controls stack vertically */
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .combo-box {
+    margin: 0;
+    margin-top: 20px;
+  }
+
+  /* Popup */
+  .popup-content {
+    font-size: 0.9rem;
+    padding: 15px;
+    max-width: 95%;
+    max-height: 80vh;
+  }
+}
+
+/* ===============================
+   📲 Tablets
+   =============================== */
+@media (min-width: 601px) and (max-width: 900px) {
+  .btn-grid {
+    width: 400px;
+    height: 400px;
+    gap: 12px;
+     /* reduced gap */
+
+  }
+
+  .btn {
+    width: 150px;
+    height: 150px;
+  }
+
+  #timer-display {
+    position: static;
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: center;
+    margin-top: 10px;
+  }
+
+  #score-display {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .popup-content {
+    font-size: 1rem;
+    padding: 18px;
+    max-width: 90%;
+  }
+}
+
+/* ===============================
+   💻 Laptops & Desktops
+   =============================== */
+@media (min-width: 901px) {
+  .btn-grid {
+    width: 500px;
+    height: 500px;
+    margin-left:80px;
+   /* reduced gap */
+  }
+
+  .btn {
+    width: 180px;
+    height: 180px;
+    
+  }
+
+  /* Timer stays top-right */
+  #timer-display {
+    position: absolute;
+    top: 20vh;
+    right: 4vh;
+    margin: 0;
+  }
+
+  #score-display {
+    margin-top: 10px;
+  }
+
+  .popup-content {
+    font-size: 1.1rem;
+    padding: 20px;
+    max-width: 500px;
+  }
+}
+/* Combo + Timer row */
+/* Combo container */
+/* Small screens: stacked */
+.combo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 1rem; /* distance from top */
+}
+
+/* Medium and Large screens: side by side, same top margin */
+@media (min-width: 601px) {
+  .combo {
+    flex-direction: row; /* side by side */
+    align-items: flex-start; /* align top edges */
+    justify-content: center; 
+    gap: 20px; /* horizontal spacing */
+    margin-top: 2rem; /* same margin from top for both */
+  }
+
+  #timer-display, #combo-display {
+    position: static; /* remove absolute positioning */
+    margin: 0;        /* reset individual margins */
+    top: auto;        /* in case top was set */
+  }
+}
+
+/* Optional Large screens tweak */
+@media (min-width: 901px) {
+  .combo {
+    gap: 7rem;
+    margin-top: 3rem; /* slightly bigger top margin for large screens */
+    margin-right: 2rem;
+  }
+  #timer-display, #combo-display {
+    font-size: 1.3rem;
+  }
+   #timer-display{
+    margin-left:3.8rem;
+   }
+    #combo-display {
+      margin-right: 1rem;
+    }
+}
+
+
+
 
